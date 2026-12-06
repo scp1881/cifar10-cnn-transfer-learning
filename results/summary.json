@@ -1,0 +1,323 @@
+{
+  "data": {
+    "train_full": 50000,
+    "test": 10000,
+    "removed_duplicates": 0,
+    "removed_leakage": 0,
+    "label_conflicts": 0,
+    "train": 45000,
+    "validation": 5000,
+    "channel_mean": [
+      0.49140000343322754,
+      0.4821999967098236,
+      0.4465000033378601
+    ],
+    "channel_std": [
+      0.24699999392032623,
+      0.2434999942779541,
+      0.26159998774528503
+    ]
+  },
+  "results": {
+    "1. Baseline CNN": {
+      "parameters": 181162,
+      "epochs_trained": 15,
+      "train_time_min": 5.8438687483469645,
+      "best_val_accuracy": 0.6177999973297119,
+      "train_accuracy_at_best": 0.5816444158554077,
+      "test_accuracy": 0.6137,
+      "test_macro_f1": 0.5998716405223481,
+      "test_loss": 1.1196829080581665,
+      "notes": "2 strided 5x5 conv layers, RMSprop, dropout"
+    },
+    "2. Deep CNN": {
+      "parameters": 552298,
+      "epochs_trained": 45,
+      "train_time_min": 21.977546767393747,
+      "best_val_accuracy": 0.8730000257492065,
+      "train_accuracy_at_best": 0.895111083984375,
+      "test_accuracy": 0.86,
+      "test_macro_f1": 0.8592425158760001,
+      "test_loss": 0.41309794783592224,
+      "notes": "VGG-style 3x3 convs, batch norm, dropout, Adam, early stopping"
+    },
+    "3. Deep CNN + augmentation": {
+      "parameters": 552298,
+      "epochs_trained": 60,
+      "train_time_min": 30.78573259909948,
+      "best_val_accuracy": 0.8758000135421753,
+      "train_accuracy_at_best": 0.8589777946472168,
+      "test_accuracy": 0.8703,
+      "test_macro_f1": 0.868902686282229,
+      "test_loss": 0.3883409798145294,
+      "notes": "Model 2 + random flip/shift augmentation"
+    },
+    "4. Transfer learning (MobileNetV2)": {
+      "parameters": 2270794,
+      "epochs_trained": 18,
+      "train_time_min": 10.314743836720785,
+      "best_val_accuracy": 0.9294000267982483,
+      "train_accuracy_at_best": 0.993399977684021,
+      "test_accuracy": 0.9238,
+      "test_macro_f1": 0.923802881974835,
+      "test_loss": 0.34203529357910156,
+      "notes": "ImageNet MobileNetV2 @ 96px; head training then fine-tuning blocks 13-16",
+      "stage_a_val_accuracy": 0.8618000149726868,
+      "head_epochs": 6,
+      "trainable_parameters_stage_b": 1676170
+    }
+  },
+  "final_model": "4. Transfer learning (MobileNetV2)",
+  "best_scratch_model": "3. Deep CNN + augmentation",
+  "per_class": {
+    "airplane": {
+      "precision": 0.939,
+      "recall": 0.923,
+      "f1": 0.9309,
+      "f1_best_scratch_cnn": 0.8817,
+      "f1_baseline": 0.6321
+    },
+    "automobile": {
+      "precision": 0.9638,
+      "recall": 0.958,
+      "f1": 0.9609,
+      "f1_best_scratch_cnn": 0.9431,
+      "f1_baseline": 0.7103
+    },
+    "bird": {
+      "precision": 0.9312,
+      "recall": 0.907,
+      "f1": 0.9189,
+      "f1_best_scratch_cnn": 0.8234,
+      "f1_baseline": 0.4386
+    },
+    "cat": {
+      "precision": 0.8418,
+      "recall": 0.846,
+      "f1": 0.8439,
+      "f1_best_scratch_cnn": 0.7292,
+      "f1_baseline": 0.4236
+    },
+    "deer": {
+      "precision": 0.9079,
+      "recall": 0.917,
+      "f1": 0.9124,
+      "f1_best_scratch_cnn": 0.8609,
+      "f1_baseline": 0.5843
+    },
+    "dog": {
+      "precision": 0.8715,
+      "recall": 0.875,
+      "f1": 0.8733,
+      "f1_best_scratch_cnn": 0.7935,
+      "f1_baseline": 0.458
+    },
+    "frog": {
+      "precision": 0.9325,
+      "recall": 0.967,
+      "f1": 0.9494,
+      "f1_best_scratch_cnn": 0.8976,
+      "f1_baseline": 0.7118
+    },
+    "horse": {
+      "precision": 0.956,
+      "recall": 0.934,
+      "f1": 0.9449,
+      "f1_best_scratch_cnn": 0.9017,
+      "f1_baseline": 0.6551
+    },
+    "ship": {
+      "precision": 0.9567,
+      "recall": 0.949,
+      "f1": 0.9528,
+      "f1_best_scratch_cnn": 0.9298,
+      "f1_baseline": 0.7361
+    },
+    "truck": {
+      "precision": 0.9395,
+      "recall": 0.962,
+      "f1": 0.9506,
+      "f1_best_scratch_cnn": 0.9281,
+      "f1_baseline": 0.6488
+    }
+  },
+  "top_confusions": [
+    {
+      "true": "dog",
+      "predicted as": "cat",
+      "images": 86,
+      "share of all errors": 0.11286089238845144
+    },
+    {
+      "true": "cat",
+      "predicted as": "dog",
+      "images": 82,
+      "share of all errors": 0.10761154855643044
+    },
+    {
+      "true": "automobile",
+      "predicted as": "truck",
+      "images": 33,
+      "share of all errors": 0.04330708661417323
+    },
+    {
+      "true": "bird",
+      "predicted as": "deer",
+      "images": 24,
+      "share of all errors": 0.031496062992125984
+    },
+    {
+      "true": "cat",
+      "predicted as": "frog",
+      "images": 23,
+      "share of all errors": 0.030183727034120734
+    },
+    {
+      "true": "airplane",
+      "predicted as": "ship",
+      "images": 23,
+      "share of all errors": 0.030183727034120734
+    },
+    {
+      "true": "bird",
+      "predicted as": "cat",
+      "images": 22,
+      "share of all errors": 0.028871391076115485
+    },
+    {
+      "true": "cat",
+      "predicted as": "deer",
+      "images": 21,
+      "share of all errors": 0.027559055118110236
+    }
+  ],
+  "calibration": {
+    "1. Baseline CNN": {
+      "temperature": 1.0671371443169717,
+      "test_accuracy": 0.6137,
+      "mean_confidence_raw": 0.6223632097244263,
+      "mean_confidence_calibrated": 0.6041345596313477,
+      "ECE_raw": 0.02280793770700695,
+      "ECE_calibrated": 0.01916215270608665,
+      "test_loss_raw": 1.119683027267456,
+      "test_loss_calibrated": 1.116896629333496
+    },
+    "2. Deep CNN": {
+      "temperature": 1.2932892393035522,
+      "test_accuracy": 0.86,
+      "mean_confidence_raw": 0.9016687273979187,
+      "mean_confidence_calibrated": 0.8687560558319092,
+      "ECE_raw": 0.04189684217274191,
+      "ECE_calibrated": 0.009956895592808719,
+      "test_loss_raw": 0.4130977392196655,
+      "test_loss_calibrated": 0.3932492136955261
+    },
+    "3. Deep CNN + augmentation": {
+      "temperature": 1.166476102659355,
+      "test_accuracy": 0.8703,
+      "mean_confidence_raw": 0.8918718695640564,
+      "mean_confidence_calibrated": 0.8718680739402771,
+      "ECE_raw": 0.024062207737565063,
+      "ECE_calibrated": 0.011643369920551776,
+      "test_loss_raw": 0.3883407711982727,
+      "test_loss_calibrated": 0.38087549805641174
+    },
+    "4. Transfer learning (MobileNetV2)": {
+      "temperature": 2.327301013629995,
+      "test_accuracy": 0.9238,
+      "mean_confidence_raw": 0.9741363525390625,
+      "mean_confidence_calibrated": 0.9273271560668945,
+      "ECE_raw": 0.05054723804593082,
+      "ECE_calibrated": 0.009627918472886068,
+      "test_loss_raw": 0.34499281644821167,
+      "test_loss_calibrated": 0.22586970031261444
+    }
+  },
+  "operating_points_final": [
+    {
+      "target accuracy": 0.9,
+      "confidence threshold (from validation)": 0.22402164340019226,
+      "test coverage (auto-tagged)": 0.9999,
+      "test accuracy on auto-tagged": 0.9237923792379238,
+      "sent to human review (per 10k)": 1
+    },
+    {
+      "target accuracy": 0.95,
+      "confidence threshold (from validation)": 0.5550544857978821,
+      "test coverage (auto-tagged)": 0.9559,
+      "test accuracy on auto-tagged": 0.9467517522753426,
+      "sent to human review (per 10k)": 441
+    },
+    {
+      "target accuracy": 0.97,
+      "confidence threshold (from validation)": 0.7374686002731323,
+      "test coverage (auto-tagged)": 0.8917,
+      "test accuracy on auto-tagged": 0.966692833912751,
+      "sent to human review (per 10k)": 1083
+    },
+    {
+      "target accuracy": 0.98,
+      "confidence threshold (from validation)": 0.8176853656768799,
+      "test coverage (auto-tagged)": 0.853,
+      "test accuracy on auto-tagged": 0.9757327080890973,
+      "sent to human review (per 10k)": 1470
+    },
+    {
+      "target accuracy": 0.99,
+      "confidence threshold (from validation)": 0.9307646155357361,
+      "test coverage (auto-tagged)": 0.7616,
+      "test accuracy on auto-tagged": 0.9877888655462185,
+      "sent to human review (per 10k)": 2384
+    }
+  ],
+  "operating_points_best_scratch": [
+    {
+      "target accuracy": 0.9,
+      "confidence threshold (from validation)": 0.46610042452812195,
+      "test coverage (auto-tagged)": 0.9456,
+      "test accuracy on auto-tagged": 0.8969966159052454,
+      "sent to human review (per 10k)": 544
+    },
+    {
+      "target accuracy": 0.95,
+      "confidence threshold (from validation)": 0.6860793232917786,
+      "test coverage (auto-tagged)": 0.8214,
+      "test accuracy on auto-tagged": 0.9404674945215485,
+      "sent to human review (per 10k)": 1786
+    },
+    {
+      "target accuracy": 0.97,
+      "confidence threshold (from validation)": 0.8033924102783203,
+      "test coverage (auto-tagged)": 0.7476,
+      "test accuracy on auto-tagged": 0.9624130551096843,
+      "sent to human review (per 10k)": 2524
+    },
+    {
+      "target accuracy": 0.98,
+      "confidence threshold (from validation)": 0.8838430047035217,
+      "test coverage (auto-tagged)": 0.6759,
+      "test accuracy on auto-tagged": 0.9764758100310696,
+      "sent to human review (per 10k)": 3241
+    },
+    {
+      "target accuracy": 0.99,
+      "confidence threshold (from validation)": 0.9416570663452148,
+      "test coverage (auto-tagged)": 0.5918,
+      "test accuracy on auto-tagged": 0.9859749915511997,
+      "sent to human review (per 10k)": 4082
+    }
+  ],
+  "config": {
+    "tl_image_size": 96,
+    "tl_cut_layer": "block_12_add",
+    "mobilenet_layers": 154,
+    "quick_run": false
+  },
+  "environment": {
+    "tensorflow": "2.18.1",
+    "keras": "3.8.0",
+    "gpu": [
+      "/physical_device:GPU:0"
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+build/
+dist/
+.eggs/
+
+# --- Virtual environments ---
+.venv/
+venv/
+env/
+.python-version
+
+# --- Jupyter ---
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+
+# --- Editors / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# --- Secrets ---
+.env
+.env.*
+
+# --- AI assistant config (never committed) ---
+.claude/
+CLAUDE.md
+
+# --- Data (downloaded locally, not redistributed) ---
+data/*
+!data/README.md
+
+# --- Regenerated when the notebook is re-run ---
+figures/
+models/
+*.keras
